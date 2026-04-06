@@ -1,0 +1,20 @@
+[Unit]
+Description=Wallet Intelligence — Historical Scorer
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+WorkingDirectory=/root/wallet_intelligence
+EnvironmentFile=/root/wallet_intelligence/.env
+ExecStart=/usr/bin/python3 /root/wallet_intelligence/services/wallet_scorer.py --days 30 --min-trades 10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=wallet-scorer
+
+# Allow up to 4 hours for large batches
+TimeoutStartSec=14400
+
+[Install]
+WantedBy=multi-user.target

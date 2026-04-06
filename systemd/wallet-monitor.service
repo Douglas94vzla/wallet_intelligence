@@ -1,0 +1,22 @@
+[Unit]
+Description=Wallet Intelligence — Real-time WebSocket Monitor
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/wallet_intelligence
+EnvironmentFile=/root/wallet_intelligence/.env
+ExecStart=/usr/bin/python3 /root/wallet_intelligence/services/wallet_monitor.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=wallet-monitor
+
+# Limits
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

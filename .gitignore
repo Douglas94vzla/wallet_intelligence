@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+venv/
+private_key.pem
+public_key.pem
+*.log
+.agents/
+skills-lock.json
+.claude/
